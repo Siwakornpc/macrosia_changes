@@ -40,6 +40,7 @@ struct ExecFuture {
     exec: *mut Executor,
     reg: *mut VariableRegistry,
     string: *mut [u8],
+    debug: *mut Vec<String>,
     func: Option<Box<dyn FnMut() -> Option<Result<Cow<'static, [u8]>, MacroError>>>>,
 }
 
@@ -71,9 +72,9 @@ impl Future for ExecFuture {
                     let debug = Box::from_raw(this.debug);
                     let result = Object::new();
                     Reflect::set(
-                        &result
+                        &result,
                         &JsValue::from_str("result"),
-                        &JsValue::from_str(&res_str)
+                        &JsValue::from_str(&res_str),
                     ).unwrap();
 
                     let logs = Array::new();
@@ -83,7 +84,7 @@ impl Future for ExecFuture {
                     Reflect::set(
                         &result,
                         &JsValue::from_str("debug"),
-                        &logs,
+                        &logs.into(),
                     ).unwrap();
                     
                     // Explicitly drop these

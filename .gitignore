@@ -2,3 +2,4 @@
 /wasm-demo/webapp
 !/wasm-demo/webapp/.gitkeep
 /wasm-demo/crate/pkg
+/wasm-demo/crate/target
