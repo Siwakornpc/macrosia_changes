@@ -64,6 +64,28 @@ impl Future for ExecFuture {
                     };
                     let res_str = String::from_utf8_lossy(&res).into_owned();
                     this.func = None;
+                    // Drop the execution closure before freeing its borrowed data.
+                    this.func = None;
+                    
+                    // Retrive debug logs
+                    let debug = Box::from_raw(this.debug);
+                    let result = Object::new();
+                    Reflect::set(
+                        &result
+                        &JsValue::from_str("result"),
+                        &JsValue::from_str(&res_str)
+                    ).unwrap();
+
+                    let logs = Array::new();
+                    for entry in debug.iter() {
+                        logs.push(&JsValue::from_str(entry));
+                    }
+                    Reflect::set(
+                        &result,
+                        &JsValue::from_str("debug"),
+                        &logs,
+                    ).unwrap();
+                    
                     // Explicitly drop these
                     std::mem::drop(Box::from_raw(self.reg));
                     std::mem::drop(Box::from_raw(self.string));
@@ -206,12 +228,16 @@ pub unsafe fn evaluate(mac: String) -> Promise {
     let exec = Box::into_raw(Box::new(exec));
     let reg = Box::into_raw(Box::new(VariableRegistry::new()));
     let s = Box::into_raw(mac.into_bytes().into_boxed_slice());
-    let func = (&mut *exec).evaluate(&*s, &mut *reg, None, None, &KILL_MACROS);
+
+    let debug = Box::into_raw(Box::new(Vec::<String>::new()));
+    let readout = Some(&mut *debug);
+    let func = (&mut *exec).evaluate(&*s, &mut *reg, None, readout, &KILL_MACROS);
 
     wasm_bindgen_futures::future_to_promise(ExecFuture {
         exec,
         reg,
         string: s,
+        debug,
         func: Some(Box::new(func)),
     })
 }
