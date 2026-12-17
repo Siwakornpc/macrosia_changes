@@ -91,7 +91,7 @@ impl Future for ExecFuture {
                     std::mem::drop(Box::from_raw(self.reg));
                     std::mem::drop(Box::from_raw(self.string));
                     std::mem::drop(Box::from_raw(self.exec));
-                    return Poll::Ready(Ok(res_str.into()));
+                    return Poll::Ready(Ok(result.into()));
                 }
             }
             let waker = ctx.waker().clone();
