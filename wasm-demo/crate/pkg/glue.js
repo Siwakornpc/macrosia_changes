@@ -216,12 +216,13 @@ export function initialize_executor(database_macros) {
 
 /**
  * @param {string} mac
+ * @param {boolean} collect_debug
  * @returns {Promise<any>}
  */
-export function evaluate(mac) {
+export function evaluate(mac, collect_debug) {
     const ptr0 = passStringToWasm0(mac, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
     const len0 = WASM_VECTOR_LEN;
-    const ret = wasm.evaluate(ptr0, len0);
+    const ret = wasm.evaluate(ptr0, len0, collect_debug);
     return ret;
 }
 
@@ -246,7 +247,7 @@ export function get_stdlib_macro_names() {
 }
 
 function __wbg_adapter_36(arg0, arg1) {
-    wasm._dyn_core_146c2a5ede20716a___ops__function__FnMut_____Output______as_wasm_bindgen_49f598da66e90fed___closure__WasmClosure___describe__invoke______(arg0, arg1);
+    wasm._dyn_core_a8656dd28936fb56___ops__function__FnMut_____Output______as_wasm_bindgen_da56a2a90a267c3___closure__WasmClosure___describe__invoke______(arg0, arg1);
 }
 
 function __wbg_adapter_39(arg0, arg1, arg2) {
@@ -501,11 +502,11 @@ function __wbg_get_imports() {
         const ret = false;
         return ret;
     };
-    imports.wbg.__wbindgen_closure_wrapper126 = function(arg0, arg1, arg2) {
-        const ret = makeMutClosure(arg0, arg1, 40, __wbg_adapter_36);
+    imports.wbg.__wbindgen_closure_wrapper141 = function(arg0, arg1, arg2) {
+        const ret = makeMutClosure(arg0, arg1, 49, __wbg_adapter_36);
         return ret;
     };
-    imports.wbg.__wbindgen_closure_wrapper245 = function(arg0, arg1, arg2) {
+    imports.wbg.__wbindgen_closure_wrapper247 = function(arg0, arg1, arg2) {
         const ret = makeMutClosure(arg0, arg1, 83, __wbg_adapter_39);
         return ret;
     };
