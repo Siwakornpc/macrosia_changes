@@ -13,7 +13,7 @@ use crate::{Macro, MacroError, var_reg::VariableRegistry, intern::InternerEntry}
 
 type MacroMap = HashMap<InternerEntry, Box<dyn Macro>, BuildHasherDefault<seahash::SeaHasher>>;
 
-const DEBUG_BYTE_BUDGET: usize = 2_usize.pow(31) - 1;
+const DEBUG_BYTE_BUDGET: usize = 32 * 1024 * 1024;
 
 /// An executor interface for Macrosia.
 pub struct Executor {
