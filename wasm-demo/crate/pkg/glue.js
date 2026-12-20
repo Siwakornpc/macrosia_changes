@@ -247,7 +247,7 @@ export function get_stdlib_macro_names() {
 }
 
 function __wbg_adapter_36(arg0, arg1) {
-    wasm._dyn_core_a8656dd28936fb56___ops__function__FnMut_____Output______as_wasm_bindgen_da56a2a90a267c3___closure__WasmClosure___describe__invoke______(arg0, arg1);
+    wasm._dyn_core_c7f1824bdc907e23___ops__function__FnMut_____Output______as_wasm_bindgen_d1714882c502baf6___closure__WasmClosure___describe__invoke______(arg0, arg1);
 }
 
 function __wbg_adapter_39(arg0, arg1, arg2) {
