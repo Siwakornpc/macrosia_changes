@@ -2,7 +2,7 @@
 /* eslint-disable */
 export function cancel_running_macro(): void;
 export function initialize_executor(database_macros: object): void;
-export function evaluate(mac: string, collect_debug: boolean): Promise<any>;
+export function evaluate(mac: string): Promise<any>;
 export function get_stdlib_macro_names(): string[];
 
 export type InitInput = RequestInfo | URL | Response | BufferSource | WebAssembly.Module;
@@ -10,7 +10,7 @@ export type InitInput = RequestInfo | URL | Response | BufferSource | WebAssembl
 export interface InitOutput {
   readonly memory: WebAssembly.Memory;
   readonly cancel_running_macro: () => void;
-  readonly evaluate: (a: number, b: number, c: number) => any;
+  readonly evaluate: (a: number, b: number) => any;
   readonly get_stdlib_macro_names: () => [number, number];
   readonly initialize_executor: (a: any) => void;
   readonly __wbindgen_exn_store: (a: number) => void;
@@ -21,7 +21,7 @@ export interface InitOutput {
   readonly __wbindgen_realloc: (a: number, b: number, c: number, d: number) => number;
   readonly __wbindgen_export_6: WebAssembly.Table;
   readonly __externref_drop_slice: (a: number, b: number) => void;
-  readonly _dyn_core_a8656dd28936fb56___ops__function__FnMut_____Output______as_wasm_bindgen_da56a2a90a267c3___closure__WasmClosure___describe__invoke______: (a: number, b: number) => void;
+  readonly _dyn_core_146c2a5ede20716a___ops__function__FnMut_____Output______as_wasm_bindgen_49f598da66e90fed___closure__WasmClosure___describe__invoke______: (a: number, b: number) => void;
   readonly closure82_externref_shim: (a: number, b: number, c: any) => void;
   readonly closure995_externref_shim: (a: number, b: number, c: any, d: any) => void;
   readonly __wbindgen_start: () => void;

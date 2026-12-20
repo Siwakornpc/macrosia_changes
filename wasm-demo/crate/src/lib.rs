@@ -197,7 +197,7 @@ pub fn initialize_executor(database_macros: Object) {
 
 #[wasm_bindgen]
 #[allow(unsafe_op_in_unsafe_fn)]
-pub unsafe fn evaluate(mac: String, collect_debug: bool) -> Promise {
+pub unsafe fn evaluate(mac: String) -> Promise {
     KILL_MACROS.store(false, Ordering::Relaxed);
     let mut exec: Executor = BASE_EXECUTOR.get()
         .expect("executor should be initialized by now")
@@ -231,7 +231,7 @@ pub unsafe fn evaluate(mac: String, collect_debug: bool) -> Promise {
     let s = Box::into_raw(mac.into_bytes().into_boxed_slice());
 
     let debug = Box::into_raw(Box::new(Vec::<String>::new()));
-    let readout = if collect_debug { Some(&mut *debug) } else { None };
+    let readout = Some(&mut *debug);
     let func = (&mut *exec).evaluate(&*s, &mut *reg, None, readout, &KILL_MACROS);
 
     wasm_bindgen_futures::future_to_promise(ExecFuture {
