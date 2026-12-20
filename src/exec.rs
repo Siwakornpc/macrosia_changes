@@ -13,6 +13,8 @@ use crate::{Macro, MacroError, var_reg::VariableRegistry, intern::InternerEntry}
 
 type MacroMap = HashMap<InternerEntry, Box<dyn Macro>, BuildHasherDefault<seahash::SeaHasher>>;
 
+const DEBUG_BYTE_BUDGET: usize = 32 * 1024 * 1024;
+
 /// An executor interface for Macrosia.
 pub struct Executor {
     macros: MacroMap,
@@ -212,6 +214,9 @@ impl Executor {
             end: 0,
         }]));
 
+        let mut debug_bytes: usize = 0;
+        let mut debug_truncated = false;
+
         move || {
             let Some(ref mut stack) = stack_opt else {
                 return Some(Err("called after done".into()));
@@ -245,15 +250,21 @@ impl Executor {
                     }));
                 }
                 if let Some(ref mut log) = debug_log {
-                    log.push(format!("  [Step {step}]"));
-                    log.push(format!(
-                        "[Target] {}",
-                        String::from_utf8_lossy(&top.target[start..end])
-                    ));
-                    log.push(format!(
-                        "[Context] {}",
-                        String::from_utf8_lossy(&top.target)
-                    ));
+                    if debug_bytes < DEBUG_BYTE_BUDGET {
+                        let target = String::from_utf8_lossy(&top.target[start..end]);
+                        let context = String::from_utf8_lossy(&top.target);
+
+                        debug_bytes += target.len() + context.len() + 48; // 48 is rough per-step overhead
+
+                        log.push(format!("  [Step {step}]"));
+                        log.push(format!("[Target] {target}"));
+                        log.push(format!("[Context] {context}"));
+                    } else if !debug_truncated {
+                        debug_truncated = true;
+                        log.push(format!("  [Step {step}]"));
+                        log.push("[Target] ".to_string());
+                        log.push("[Context] (debug log truncated: byte budget reached)".to_string());
+                    }
                 }
                 let mut args = Self::split_args(&top.target[start..end]);
                 let name = args
