@@ -142,7 +142,7 @@ impl Macro for TilesMacro {
             let (query, value) = query_res?;
             match query {
                 "name" => {
-                    let regex = regex::Regex::new(value).map_err(|err| format!("invalid regex {value}: {err}"))?;
+                    let regex = regex::Regex::new(&format!("^(?:{value})$")).map_err(|err| format!("invalid regex {value}: {err}"))?;
                     tiles.retain(|k, _| regex.is_match(k) )
                 },
                 "tiling" => tiles.retain(|_, v| v.tiling == value),
